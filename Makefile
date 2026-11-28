@@ -7,7 +7,6 @@ CFLAGS = -Wall -Wextra -Werror
 AR = ar
 ARFLAGS = rcs
 
-# Mandatory sources
 SRCS = ft_printf.c \
        ft_handle_conversion.c \
        ft_print_char.c \
@@ -17,7 +16,6 @@ SRCS = ft_printf.c \
        ft_print_unsigned.c \
        ft_print_hex.c
 
-# Bonus sources
 BONUS_SRCS =  ft_printf_bonus.c\
               ft_formatter_bonus.c\
               ft_handle_conversion_bonus.c \
