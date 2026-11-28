@@ -6,13 +6,13 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 21:25:48 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/29 00:41:25 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:49:41 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
 
-int	ft_printf_bonus(const char *format, ...)
+int	ft_printf(const char *format, ...)
 {
 	va_list		args;
 	t_format	spec;
