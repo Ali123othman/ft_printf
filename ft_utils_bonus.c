@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 12:47:44 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 22:19:08 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:21:33 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,10 +64,10 @@ char	*ft_itoa(int n)
 int	count_digits_base(unsigned long n, int base_len)
 {
 	int	count;
-	
+
 	count = 0;
 	if (n == 0)
-	count = 1;
+		count = 1;
 	while (n != 0)
 	{
 		n /= base_len;
@@ -83,7 +83,7 @@ char	*ft_ultoa(unsigned long nb, const char *base)
 	int		base_len;
 
 	base_len = ft_strlen(base);
-	len = count_digits_base(nb,base_len);
+	len = count_digits_base(nb, base_len);
 	str = malloc(len + 1);
 	if (!str)
 		return (NULL);

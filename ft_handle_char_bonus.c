@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 15:17:59 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 21:42:43 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:11:35 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	ft_handle_char(t_format *format, int c)
 {
-	int padding;
-	int count;
+	int	count;
+	int	padding;
 
 	count = 0;
 	padding = format->width - 1;

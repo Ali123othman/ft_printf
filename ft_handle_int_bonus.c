@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:00:34 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 21:43:12 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:14:09 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	ft_handle_int(t_format *format, int n)
 	digits = str;
 	if (n < 0)
 		digits++;
-	count = ft_format_number(format, digits, sign,"");
+	count = ft_format_number(format, digits, sign, "");
 	free(str);
 	return (count);
 }

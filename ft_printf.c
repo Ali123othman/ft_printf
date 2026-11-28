@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:36:42 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 21:37:30 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:20:52 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	ft_printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			i++;
-			count += ft_handle_conversion(format[i],&args);
+			count += ft_handle_conversion(format[i], &args);
 		}
 		else
 			count += write(1, &format[i], 1);

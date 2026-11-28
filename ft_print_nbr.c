@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 13:57:16 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 21:48:02 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:15:27 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,5 +43,5 @@ int	ft_print_nbr(int n)
 
 	count = 0;
 	ft_putnbr(n, &count);
-    return (count);
+	return (count);
 }

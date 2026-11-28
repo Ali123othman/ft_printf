@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_utils_bonus2.c                                  :+:      :+:    :+:   */
+/*   ft_utils2_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:02:17 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 21:44:15 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:18:26 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	ft_putchar(int c)
 
 int	ft_putstrspaces(char s, int len)
 {
-	int count;
+	int	count;
 
 	count = 0;
 	while (len > 0)
