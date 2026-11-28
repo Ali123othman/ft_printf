@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:08:29 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 22:34:26 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:36:09 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,8 @@ int	sign_size(char c)
 	return (0);
 }
 
-#include "ft_printf_bonus.h"
-
-static int	sign_size(char c)
-{
-	if (c == '-' || c == '+' || c == ' ')
-		return (1);
-	return (0);
-}
-
-static int	ft_print_number_prefix(t_format *format, int padding,
-		char sign, char *prefix)
+int	ft_print_number_prefix(t_format *format, int padding, char sign,
+		char *prefix)
 {
 	int	count;
 
@@ -44,8 +35,7 @@ static int	ft_print_number_prefix(t_format *format, int padding,
 	return (count);
 }
 
-int	ft_format_number(t_format *format, char *digits, char sign,
-		char *prefix)
+int	ft_format_number(t_format *format, char *digits, char sign, char *prefix)
 {
 	int	digits_count;
 	int	precision_zeros;
@@ -54,8 +44,8 @@ int	ft_format_number(t_format *format, char *digits, char sign,
 	int	count;
 
 	digits_count = ft_strlen(digits);
-	if (format->is_precision && format->precision == 0
-		&& digits_count == 1 && digits[0] == '0')
+	if (format->is_precision && format->precision == 0 && digits_count == 1
+		&& digits[0] == '0')
 		digits_count = 0;
 	precision_zeros = ft_get_precision_zeros(format, digits_count);
 	total_length = sign_size(sign) + digits_count + precision_zeros
