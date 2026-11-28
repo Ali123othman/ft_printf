@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 21:39:42 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 21:42:14 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:43:43 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ typedef struct s_format
 	char	specifier;
 }			t_format;
 
+int			ft_printf_bonus(const char *format, ...);
 t_format	parse_format(const char *str, int *i);
 void		parse_flags(const char *src, int *i, t_format *format);
 void		parse_width(const char *src, int *i, t_format *format);

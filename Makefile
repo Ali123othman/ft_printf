@@ -18,17 +18,18 @@ SRCS = ft_printf.c \
        ft_print_hex.c
 
 # Bonus sources
-BONUS_SRCS = ft_formatter_bonus.c\
+BONUS_SRCS =  ft_printf_bonus.c\
+              ft_formatter_bonus.c\
               ft_handle_conversion_bonus.c \
               ft_handle_int_bonus.c \
               ft_handle_str_bonus.c  \
               ft_parse_bonus.c \
-              ft_utils_bonus.c\
               ft_handle_char_bonus.c \
               ft_handle_hex_bonus.c  \
               ft_handle_p_bonus.c \
               ft_handle_unit_bonus.c \
-              ft_printf_bonus.c
+              ft_utils_bonus.c\
+              ft_utils2_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS_SRCS:.c=.o)

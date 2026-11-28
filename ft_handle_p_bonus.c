@@ -6,7 +6,7 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:05:10 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/28 22:20:16 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 22:51:32 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	ft_handle_ptr(t_format *format, void *ptr)
 	count = 0;
 	address = (unsigned long)ptr;
 	if(!address)
-		return (ft_handle_str(format, "nil"));
+		return (ft_handle_str(format, "(nil)"));
 	digits = ft_ultoa(address, "0123456789abcdef");
 	if (!digits)
 		return (-1);
