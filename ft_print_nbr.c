@@ -6,13 +6,13 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 13:57:16 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/20 14:22:43 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 21:48:02 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static void	ft_putnbr(int n, int *count)
+void	ft_putnbr(int n, int *count)
 {
 	long	num;
 

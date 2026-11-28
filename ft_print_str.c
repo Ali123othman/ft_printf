@@ -6,11 +6,18 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 14:30:15 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/20 14:30:17 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 21:46:47 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+int	ft_putchar(int c)
+{
+	if (write(1, &c, 1) != 1)
+		return (-1);
+	return (1);
+}
 
 int	ft_print_str(char *str)
 {

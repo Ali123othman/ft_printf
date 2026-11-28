@@ -6,23 +6,15 @@
 /*   By: aliothma <aliothma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:36:42 by aliothma          #+#    #+#             */
-/*   Updated: 2026/11/23 14:55:42 by aliothma         ###   ########.fr       */
+/*   Updated: 2026/11/28 21:37:30 by aliothma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putchar(int c)
-{
-	if (write(1, &c, 1) != 1)
-		return (-1);
-	return (1);
-}
-
 int	ft_printf(const char *format, ...)
 {
 	va_list		args;
-	t_format	spec;
 	int			i;
 	int			count;
 
@@ -34,13 +26,10 @@ int	ft_printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			i++;
-			spec = parse_format(format, &i);
-			count += ft_handle_conversionbonus(&spec, &args);
+			count += ft_handle_conversion(format[i],&args);
 		}
 		else
-		{
 			count += write(1, &format[i], 1);
-		}
 		i++;
 	}
 	va_end(args);
