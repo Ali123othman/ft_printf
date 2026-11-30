@@ -4,73 +4,92 @@
 
 ## Description
 
-`ft_printf` is a partial reimplementation of the C library function `printf()`. The goal is to learn how variadic functions work in C and to write well-structured, extensible code. The result is a static library, `libftprintf.a`.
+`ft_printf` is a partial reimplementation of the standard C library function `printf()`. The objective of this project is to understand variadic functions in C, handle formatted output, and develop modular and extensible code.
+
+The project produces a static library named `libftprintf.a`, containing the following function:
 
 ```c
 int ft_printf(const char *format, ...);
 ```
 
-Like `printf()`, it writes formatted output to standard output and returns the number of characters printed. The buffer management of the original function is not implemented.
+Like the original `printf()`, `ft_printf()` writes formatted output to standard output and returns the total number of characters printed. However, the original `printf()` buffer management is not implemented.
 
 ### Supported conversions
 
-| Conversion | Output |
-|------------|--------|
-| `%c` | A single character |
-| `%s` | A string |
-| `%p` | A `void *` address in hexadecimal |
-| `%d`, `%i` | A signed decimal integer |
-| `%u` | An unsigned decimal integer |
-| `%x` | A hexadecimal number, lowercase |
-| `%X` | A hexadecimal number, uppercase |
-| `%%` | A percent sign |
+| Conversion | Description |
+|------------|-------------|
+| `%c` | Prints a single character |
+| `%s` | Prints a string |
+| `%p` | Prints a pointer address in hexadecimal |
+| `%d` | Prints a signed decimal integer |
+| `%i` | Prints an integer in base 10 |
+| `%u` | Prints an unsigned decimal integer |
+| `%x` | Prints a hexadecimal number in lowercase |
+| `%X` | Prints a hexadecimal number in uppercase |
+| `%%` | Prints a percent sign |
 
 ### Bonus features
 
-| Feature | Effect in `printf()` |
-|---------|----------------------|
-| Minimum field width | Pads the output to at least the given width |
+The bonus implementation extends the mandatory functionality by supporting formatting flags, field width, and precision.
+
+| Feature | Description |
+|---------|-------------|
+| Field width | Specifies the minimum number of characters reserved for the output |
 | `-` | Left-aligns the output within the field |
-| `0` | Pads numbers with zeros instead of spaces |
-| `.` | Sets the precision (minimum digits, or maximum string length) |
-| `#` | Adds the `0x` / `0X` prefix to non-zero hexadecimal numbers |
-| `+` | Always prints the sign of a signed number |
-| space | Prints a space before a non-negative signed number |
+| `0` | Pads numeric output with leading zeros instead of spaces |
+| `.` | Specifies precision: minimum digits for numbers or maximum characters for strings |
+| `#` | Adds the `0x` or `0X` prefix to non-zero hexadecimal values |
+| `+` | Always displays the sign of signed numbers |
+| Space | Inserts a leading space for non-negative signed numbers |
+
+The bonus implementation handles combinations of the supported flags, width, and precision according to the formatting rules of `printf()`.
 
 ## Instructions
 
 ### Compilation
 
-The library is compiled with `cc` using `-Wall -Wextra -Werror` and archived with `ar`.
+The project uses `cc` with `-Wall -Wextra -Werror` and `ar` to compile the source files and create the static library.
 
-| Command | Action |
-|---------|--------|
-| `make` | Builds `libftprintf.a` with the mandatory part |
-| `make bonus` | Builds the library with the bonus part only |
-| `make clean` | Removes the object files |
-| `make fclean` | Removes the object files and the library |
-| `make re` | Rebuilds the mandatory part from scratch |
+| Command | Description |
+|---------|-------------|
+| `make` | Compiles and builds the mandatory version |
+| `make bonus` | Compiles and builds the bonus version |
+| `make clean` | Removes all object files |
+| `make fclean` | Removes object files, the library, and the bonus build marker |
+| `make re` | Cleans everything and rebuilds the mandatory version |
 
-Both versions use the same library name. Run `make re` to switch from the bonus library back to the mandatory one.
+**Important:** Both implementations generate a library with the same name: `libftprintf.a`. To switch from the bonus version back to the mandatory version, run `make re`.
 
 ### Usage
 
-Include the header in your program:
+Include the appropriate header in your C program:
+
+```c
+#include "ft_printf.h"
+```
+
+For the bonus implementation, use:
+
+```c
+#include "ft_printf_bonus.h"
+```
+
+Example:
 
 ```c
 #include "ft_printf.h"
 
-int	main(void)
+int main(void)
 {
-	int	len;
+    int len;
 
-	len = ft_printf("Hello %s, %d in hex is %x\n", "42", 255, 255);
-	ft_printf("Printed %d characters\n", len);
-	return (0);
+    len = ft_printf("Hello %s, %d in hex is %x\n", "42", 255, 255);
+    ft_printf("Printed %d characters\n", len);
+    return (0);
 }
 ```
 
-Then compile it with the library:
+Compile and execute your program:
 
 ```bash
 make
@@ -80,57 +99,112 @@ cc -Wall -Wextra -Werror main.c libftprintf.a -o demo
 
 Expected output:
 
-```
+```text
 Hello 42, 255 in hex is ff
 Printed 27 characters
 ```
 
-## Algorithm and data structure
+To compile your program with the bonus implementation, first build the bonus library:
 
-### Algorithm
+```bash
+make bonus
+cc -Wall -Wextra -Werror main.c libftprintf.a -o demo
+./demo
+```
 
-1. `ft_printf` initializes a `va_list` with `va_start` and reads the format string from left to right.
-2. An ordinary character is written directly to standard output.
-3. On a `%`, the following character is passed to the conversion handler, which selects the matching print function.
-4. That function retrieves the next argument with `va_arg`, prints it and returns the number of characters written.
-5. These counts are added to a running total, which is returned after `va_end`.
+## Algorithm and Data Structures
 
-Numbers are converted to the target base (10 or 16) by repeated division, each remainder giving one digit.
+### Mandatory implementation
 
-**Justification:** the format string is processed in a single pass. Giving each type of conversion its own function keeps the functions short and makes a new conversion easy to add: write its print function and add one branch to the handler.
+The mandatory implementation processes the format string from left to right in a single pass.
 
-### Data structure
+1. `ft_printf()` initializes a `va_list` using `va_start()`.
+2. It iterates through the format string character by character.
+3. Ordinary characters are written directly to standard output.
+4. When a `%` is encountered, the conversion handler identifies the corresponding conversion specifier.
+5. The appropriate printing function retrieves the next argument using `va_arg()`, formats it, and writes it to standard output.
+6. Each printing function returns the number of characters written. These values are accumulated to calculate the total output length.
+7. Finally, `va_end()` is called, and the total character count is returned.
 
-The mandatory part relies on `va_list`, which gives sequential access to arguments whose number and types are only known from the format string. Since each argument is printed as soon as it is read, there is no need to store the arguments or build the whole output in memory.
+For integer conversions, numbers are converted into their corresponding bases using division and modulo operations. Each remainder represents a digit in the resulting representation.
 
-### Bonus design
+**Design justification:**
 
-The bonus version adds a parsing step between the `%` and the conversion: the flags, width and precision are read first, then applied by the handler when it formats the value. Separating parsing from printing avoids repeating the parsing logic in every handler.
+Processing the format string in a single pass avoids unnecessary iterations and memory allocations. Separating each conversion into its own function improves modularity, readability, and maintainability. It also makes extending the implementation with additional formatting features easier.
 
-## Project structure
+### Data structures
 
-| Mandatory file | Role |
-|----------------|------|
-| `ft_printf.c` | Entry point and format string traversal |
-| `ft_handle_conversion.c` | Conversion dispatch |
-| `ft_print_char.c` | Characters |
-| `ft_print_str.c` | Strings |
-| `ft_print_ptr.c` | Pointers |
-| `ft_print_nbr.c` | Signed integers |
-| `ft_print_unsigned.c` | Unsigned integers |
-| `ft_print_hex.c` | Hexadecimal numbers |
+The mandatory implementation primarily relies on `va_list`, which provides sequential access to the variadic arguments passed to `ft_printf()`.
 
-Bonus sources use the `_bonus.c` suffix and cover parsing, formatting, the conversion handlers and utility functions.
+Since the arguments are processed and printed immediately, there is no need to store them in an additional data structure or construct the entire output in memory.
+
+### Bonus implementation
+
+The bonus implementation introduces a parsing stage to handle formatting specifications.
+
+When a `%` is encountered, the parser extracts the formatting information, including:
+
+- Flags (`-`, `0`, `#`, `+`, and space).
+- Field width.
+- Precision.
+- Conversion specifier.
+
+The extracted information is stored in a formatting structure and passed to the appropriate handler.
+
+The formatting logic then applies the requested specifications before printing the value.
+
+**Design justification:**
+
+Separating parsing from formatting and printing avoids duplicating parsing logic across conversion handlers. Using a dedicated structure to represent formatting specifications keeps related information together and makes the implementation easier to extend and maintain.
+
+## Project Structure
+
+### Mandatory files
+
+| File | Responsibility |
+|------|----------------|
+| `ft_printf.c` | Main entry point and format string traversal |
+| `ft_handle_conversion.c` | Dispatches conversion specifiers |
+| `ft_print_char.c` | Handles character output |
+| `ft_print_str.c` | Handles string output |
+| `ft_print_ptr.c` | Handles pointer output |
+| `ft_print_nbr.c` | Handles signed integer output |
+| `ft_print_unsigned.c` | Handles unsigned integer output |
+| `ft_print_hex.c` | Handles hexadecimal output |
+
+### Bonus files
+
+| File | Responsibility |
+|------|----------------|
+| `ft_printf_bonus.c` | Bonus entry point |
+| `ft_formatter_bonus.c` | Formatting logic |
+| `ft_handle_conversion_bonus.c` | Conversion dispatch |
+| `ft_handle_int_bonus.c` | Signed integer handling |
+| `ft_handle_str_bonus.c` | String handling |
+| `ft_parse_bonus.c` | Parses formatting specifications |
+| `ft_handle_char_bonus.c` | Character handling |
+| `ft_handle_hex_bonus.c` | Hexadecimal handling |
+| `ft_handle_p_bonus.c` | Pointer handling |
+| `ft_handle_unit_bonus.c` | Unsigned integer handling |
+| `ft_utils_bonus.c` | Utility functions |
+| `ft_utils2_bonus.c` | Additional utility functions |
 
 ## Resources
 
-- `man 3 printf`: conversions, flags, width and precision
-- `man 3 stdarg`: `va_start`, `va_arg`, `va_copy` and `va_end`
-- `man 2 write`: the output system call
-- `man 1 ar`: creating static libraries
-- [GNU Make manual](https://www.gnu.org/software/make/manual/make.html)
-- [cppreference: variadic functions](https://en.cppreference.com/w/c/variadic)
+The following resources were used during development:
 
-### AI usage
+- `man 3 printf` — Standard printf behavior, conversions, flags, width, and precision.
+- `man 3 stdarg` — Variadic argument handling (`va_start`, `va_arg`, `va_copy`, `va_end`).
+- `man 2 write` — Writing output to standard output.
+- `man 1 ar` — Creating static libraries.
+- [GNU Make Manual](https://www.gnu.org/software/make/manual/make.html)
+- [cppreference: Variadic functions](https://en.cppreference.com/w/c/variadic)
 
-An AI assistant (Claude) was used to draft this README from the project subject and the Makefile, and to fix the Makefile's `bonus` rule and dependencies.
+### AI Usage
+
+An AI assistant (Claude) was used during development for the following tasks:
+
+- Drafting and reviewing the README documentation based on the project subject and Makefile.
+- Reviewing the Makefile, particularly the bonus rule and its dependencies.
+
+All implementation decisions and code were studied and tested as part of the project development process.
